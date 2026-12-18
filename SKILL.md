@@ -49,6 +49,19 @@ Trả lời tiếng Việt ngắn gọn trừ khi người dùng chọn ngôn ng
 - Báo kết quả trước, sau đó nêu phần đã làm, kiểm tra thực tế và giới hạn còn lại. Khi nghiệm thu nhiều tiêu chí dùng PASS, FAIL, BLOCKED hoặc UNVERIFIED kèm bằng chứng. Để câu hỏi chưa giải quyết ở cuối.
 - Khi được giao theo dõi sau deploy, xác nhận đúng phiên bản, kiểm tra lại luồng, ghi nhận phản hồi QA và cập nhật ticket theo quyền được giao.
 
+## Chọn SSH trước mỗi lần push
+
+Chọn theo repo đích, kể cả khi làm nhiều repo trong một phiên. Quy tắc này cũng áp dụng khi chỉ cập nhật hoặc push skill cá nhân.
+
+| Repo đích | SSH alias bắt buộc | GitHub phải xác nhận |
+| --- | --- | --- |
+| Dự án NoteX, bao gồm EE và mọi nhánh promote | `github.com-sotatek` | `Sotatek-DuongNguyen9` |
+| Skill cá nhân của Dương, gồm `duonghoang231203/duong-task-flow` | `github.com-duonghoang` | `duonghoang231203` |
+
+- Kiểm tra `git remote get-url --push --all origin`, chủ sở hữu, repo và nhánh đích. Chạy `ssh -o BatchMode=yes -o IdentitiesOnly=yes -T git@<alias>` và đối chiếu tên tài khoản trong lời chào GitHub. GitHub có thể trả mã 1 khi xác thực thành công.
+- Nếu origin dùng host chung `github.com`, dùng URL SSH tường minh cho lần push, giữ nguyên owner/repo đã xác minh. Ví dụ NoteX FE dùng `git@github.com-sotatek:sota-labs/notex-interface.git`. Không đổi cấu hình Git toàn cục. Nếu tài khoản sai, đích không rõ hoặc có nhiều URL push ngoài dự kiến, dừng trước khi push. Không thử đẩy bằng tài khoản còn lại.
+- Quy tắc chọn SSH không tự cấp quyền push. Trước khi tạo PR, kiểm tra đúng repo và tài khoản trên giao diện GitHub.
+
 ## Sau commit nguồn mới của NoteX EE → PR promote DEV
 
 Khi vừa tạo commit nguồn cho task NoteX EE hoặc Dương báo có commit mới cần đưa lên DEV, mặc định thực hiện bước này ngay trong phiên. Tôn trọng “chỉ commit”, “chưa push”, “chưa tạo PR” và chỉ dẫn đích khác. Không tự commit để kích hoạt bước này. Bỏ qua repo khác, commit trên nhánh môi trường, commit promotion và yêu cầu chỉ phân tích.
