@@ -72,6 +72,37 @@ Kết quả mong đợi là Codex nhận diện `duong-task-flow`, nêu đúng �
 
 Skill tuân theo phạm vi được giao. Việc cài đặt không tự cấp quyền push, deploy hoặc cập nhật Jira. Xem [quy trình đầy đủ](SKILL.md).
 
+## Phân công khi bắt đầu code
+
+Codex giữ phần chốt phạm vi, tích hợp và nghiệm thu. Với phần đã rõ và được phép chia sẻ, ưu tiên DeepSeek viết code và test. Các phần độc lập có thể chạy song song. Việc nhỏ hoặc cần sửa cùng một luồng có thể do Codex xử lý trực tiếp.
+
+> Sửa lỗi lưu bộ lọc và bổ sung trạng thái rỗng. Trước khi code, cho biết phần nào giao DeepSeek, phần nào cần làm tuần tự. Cuối cùng báo kết quả kiểm thử.
+
+### Cài và kiểm tra DeepSeek Worker
+
+Cài riêng DeepSeek Harness (`dsh`) và skill `adaptive-agent-orchestrator` để có đầy đủ quy trình điều phối. Ba file Python trong [scripts](scripts) lấy từ [Adaptive Agent Orchestrator Kit phiên bản 6f9b4d4](https://github.com/SonK4m3/adaptive-agent-orchestrator-kit/tree/6f9b4d455fb757fe819be20082adc97c0d30b55f/scripts) theo [giấy phép MIT](scripts/LICENSE).
+
+Dùng Python 3.11 trở lên. Chạy từ thư mục repo skill. Lệnh sau giữ nguyên các file đã tồn tại. Nếu có bản cũ, so sánh trước khi cập nhật cả bộ.
+
+```bash
+dest="${CODEX_HOME:-$HOME/.codex}/scripts"
+mkdir -p "$dest"
+cp -n scripts/deepseek_worker.py scripts/process_guard.py scripts/agent_usage.py "$dest/"
+dsh --version
+python3 "$dest/deepseek_worker.py" --help
+```
+
+Chạy `dsh web`, mở **Models** và cấu hình khóa cho `deepseek-official` trên máy cá nhân. Có thể dùng biến môi trường `DEEPSEEK_API_KEY` trong tiến trình khởi chạy Codex. Không lưu khóa trong repo hay gửi qua chat.
+
+Kiểm tra kết nối bằng một yêu cầu thật có thể phát sinh phí API.
+
+```bash
+worker="${CODEX_HOME:-$HOME/.codex}/scripts/deepseek_worker.py"
+(cd "$(mktemp -d)" && printf '%s\n' 'Reply only READY' | python3 "$worker" --permission-mode read-only --timeout-seconds 60)
+```
+
+Kết quả mong đợi là `status=completed`, `exit_code=0` và `answer=READY`. Nếu gặp `MISSING_CREDENTIAL`, kiểm tra lại khóa trong DSH. Khi DeepSeek không khả dụng, Codex báo lý do và có thể tự triển khai. Thêm “chỉ dùng DeepSeek để code” nếu muốn dừng phần viết code khi đó.
+
 ## Cập nhật
 
 ```bash

@@ -24,6 +24,17 @@ Trả lời tiếng Việt ngắn gọn trừ khi người dùng chọn ngôn ng
 5. Khi nguồn mâu thuẫn, nêu hiện trạng, tác động, phương án đề xuất và câu hỏi ngắn có thể gửi BA/BE/Designer. Chỉ hỏi khi lựa chọn làm thay đổi đáng kể kết quả. Tiếp tục phần độc lập đã rõ.
 6. Với task lớn, tóm tắt phần làm, phần loại trừ, thứ tự, phụ thuộc, rủi ro và cách nghiệm thu. Không tự thêm bước chờ duyệt.
 
+## Khi bắt đầu code, ưu tiên DeepSeek
+
+Áp dụng khi được giao triển khai, sửa lỗi, viết test hoặc port. Nếu có `$adaptive-agent-orchestrator`, đọc skill đó và `references/deepseek-first.md` trước khi phân công. Tôn trọng lựa chọn model và ngân sách cụ thể của Dương. Ưu tiên đúng yêu cầu, sau đó thời gian, rồi tổng chi phí.
+
+1. **Codex điều phối.** Chia theo kết quả có thể kiểm chứng. Với task nhiều phần, thông báo ngắn ai làm gì, file được sửa, thứ tự phụ thuộc và cách kiểm tra. Một phần độc lập chỉ cần một worker. Việc rất nhỏ, phụ thuộc chặt hoặc nhạy cảm có thể tự xử lý.
+2. **DeepSeek mặc định viết code và test cho phần đã rõ.** Kiểm tra quyền chia sẻ mã với dịch vụ ngoài, ràng buộc repo, thư mục làm việc và khả năng chạy thực tế. Tìm `scripts/deepseek_worker.py` trong repo đang làm, rồi trong `${CODEX_HOME:-$HOME/.codex}/scripts/`. Đọc mã và `--help` trước khi gọi. Dùng đường dẫn tuyệt đối, chạy từ đúng checkout, truyền nhiệm vụ qua stdin. Chỉ dùng `--permission-mode workspace-write` cho phạm vi sửa đã được phép. Không gửi bí mật, toàn bộ hội thoại hay dữ liệu ngoài phạm vi.
+3. **Giao việc thực tế.** Gọi trực tiếp wrapper khi phù hợp, không thêm agent chỉ để chuyển tiếp. Mỗi worker nhận mục tiêu, file sở hữu, giao diện đã thống nhất, ràng buộc, tiêu chí nghiệm thu và yêu cầu trả về file đã sửa, test, điểm còn vướng. Chạy song song khi đầu ra độc lập và không ghi chung file. Với phần phụ thuộc, kiểm tra kết quả trước khi bàn giao tiếp. Không làm lại cùng nhiệm vụ ở Codex.
+4. **Chỉ thêm chuyên gia khi cần.** Nếu runtime hỗ trợ, dùng Luna để làm rõ luồng chưa biết có thể thay đổi giải pháp, Astra cho quyết định kiến trúc quan trọng hoặc review độc lập phần rủi ro cao. Chọn theo model thực sự có sẵn.
+5. **Khi không chạy được**, báo lý do ngắn gọn. Nếu worker đã chạy, xác nhận đã dừng và kiểm tra diff dở dang trước khi đổi người sửa. Chỉ thử lại một lần với lỗi dịch vụ tạm thời khi an toàn. Dùng Codex trong phạm vi được phép nếu thiếu wrapper, không thể chia sẻ hoặc DeepSeek không đáp ứng. Nếu người dùng bắt buộc chỉ dùng DeepSeek, báo phần bị chặn thay vì tự đổi model.
+6. **Codex tích hợp và nghiệm thu.** Đối chiếu diff thực tế, chạy kiểm tra theo tiêu chí và xử lý lỗi. Báo ngắn phần đã giao, phần Codex làm thay và bằng chứng kiểm thử. Không suy ra model thực chạy từ tên agent hoặc khẳng định tiết kiệm credit khi chưa có số liệu.
+
 ## Triển khai theo loại task
 
 - Tính năng — ưu tiên hành vi sẵn có, thay đổi nhỏ nhất đáp ứng nghiệp vụ. Bám thiết kế, SVG, copy, i18n và design system. Kiểm tra trạng thái tải, rỗng, lỗi, quyền và cache khi liên quan.
