@@ -46,6 +46,14 @@ Trả lời tiếng Việt ngắn gọn trừ khi người dùng chọn ngôn ng
 
 - Review diff cuối, loại thay đổi thừa do mình tạo. Chạy test tập trung theo rủi ro, gom kiểm tra nặng vào cuối, tuân thủ các gate bắt buộc. Xác minh lỗi nền trước khi quy nguyên nhân.
 - Kiểm tra UI và API trên môi trường được yêu cầu khi có thể. Ghi rõ mock, local, API thật, branch đích, DEV và STG. Không suy ra deploy từ PR hoặc suy ra pass trên tenant thật từ test local.
-- Với promotion NoteX EE, đọc hướng dẫn EE hiện hành. Dùng Git qua SSH, tránh gh. Theo đúng base và SHA được chỉ định, thường tạo promote/* từ notex-ee-dev. Chỉ lấy commit thuộc task, bảo toàn logic hai bên khi giải conflict, kiểm tra diff với base. Khi được giao tạo PR, tạo PR thực tế và trả link.
 - Báo kết quả trước, sau đó nêu phần đã làm, kiểm tra thực tế và giới hạn còn lại. Khi nghiệm thu nhiều tiêu chí dùng PASS, FAIL, BLOCKED hoặc UNVERIFIED kèm bằng chứng. Để câu hỏi chưa giải quyết ở cuối.
 - Khi được giao theo dõi sau deploy, xác nhận đúng phiên bản, kiểm tra lại luồng, ghi nhận phản hồi QA và cập nhật ticket theo quyền được giao.
+
+## Sau commit nguồn mới của NoteX EE → PR promote DEV
+
+Khi vừa tạo commit nguồn cho task NoteX EE hoặc Dương báo có commit mới cần đưa lên DEV, mặc định thực hiện bước này ngay trong phiên. Tôn trọng “chỉ commit”, “chưa push”, “chưa tạo PR” và chỉ dẫn đích khác. Không tự commit để kích hoạt bước này. Bỏ qua repo khác, commit trên nhánh môi trường, commit promotion và yêu cầu chỉ phân tích.
+
+1. Đọc `$notex-fe-gitflow` khi có, dùng SOP-02, kiểm tra tính toàn vẹn và mẫu promotion PR làm tham khảo. Skill đó loại trừ EE. Ưu tiên quy định EE hiện hành của repo và chỉ dẫn của Dương. Dùng `notex-ee-dev` thay cho `develop` trong luồng này.
+2. Xác minh đúng remote SSH của dự án, fetch origin, chốt SHA nguồn và dependency thuộc task. Kiểm tra lịch sử, patch tương đương và PR hiện có. Nếu đã promote thì báo kết quả hoặc trả link PR cũ. Nếu thiếu dependency, không rõ SHA hoặc có thay đổi ngoài phạm vi, dừng trước khi push và nêu vướng mắc.
+3. Tạo nhánh mới `promote/<ticket>-dev-<short-sha>` từ `origin/notex-ee-dev` trong checkout sạch, giữ nguyên công việc đang dở. Chạy `git cherry-pick -x` theo thứ tự phụ thuộc, chỉ lấy SHA đã chốt. Giữ logic hai bên khi giải conflict, dừng nếu chưa rõ nghiệp vụ. Kiểm tra mapping SHA gốc → SHA mới, diff với base, test và các gate bắt buộc của repo.
+4. Push riêng nhánh promote qua SSH, không dùng GitHub CLI. Tạo một draft PR vào `notex-ee-dev` cho bộ commit của task, ghi ticket, mapping, dependency, conflict và kết quả kiểm tra. Xác minh base, head và SHA trên GitHub rồi trả link. Không push thẳng vào DEV, tự merge hay deploy.

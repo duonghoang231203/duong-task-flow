@@ -72,6 +72,16 @@ Kết quả mong đợi là Codex nhận diện `duong-task-flow`, nêu đúng �
 
 Skill tuân theo phạm vi được giao. Việc cài đặt không tự cấp quyền push, deploy hoặc cập nhật Jira. Xem [quy trình đầy đủ](SKILL.md).
 
+## Sau khi commit trong NoteX EE
+
+Khi Codex tạo commit nguồn mới cho task NoteX EE, hoặc bạn báo commit cần đưa lên DEV, Codex mặc định tạo nhánh `promote/*` từ `origin/notex-ee-dev`, cherry-pick có truy vết, kiểm tra rồi push qua SSH và mở draft PR vào `notex-ee-dev`. Codex kiểm tra trùng trước khi tạo và trả link kèm mapping SHA. Trên máy mới, cài thêm `$notex-fe-gitflow` để dùng mẫu PR và quy trình kiểm tra chung. Quy định nhánh EE được ưu tiên.
+
+- **“Commit phần sửa TOPX-123”** — tiếp tục đến PR promote DEV.
+- **“Chỉ commit local, chưa push”** — dừng sau commit.
+- **“Đưa commit abc1234 lên DEV”** — kiểm tra đúng SHA, bỏ qua nếu đã promote.
+
+Quy tắc áp dụng trong phiên Codex, không cài Git hook theo dõi commit bên ngoài và không tự merge hoặc deploy.
+
 ## Phân công khi bắt đầu code
 
 Codex giữ phần chốt phạm vi, tích hợp và nghiệm thu. Với phần đã rõ và được phép chia sẻ, ưu tiên DeepSeek viết code và test. Các phần độc lập có thể chạy song song. Việc nhỏ hoặc cần sửa cùng một luồng có thể do Codex xử lý trực tiếp.
