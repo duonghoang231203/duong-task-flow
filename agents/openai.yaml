@@ -1,0 +1,6 @@
+interface:
+  display_name: "Quy trình làm task của Dương"
+  short_description: "Phân tích, triển khai, kiểm thử và bàn giao task"
+
+policy:
+  allow_implicit_invocation: true
