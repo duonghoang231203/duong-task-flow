@@ -6,17 +6,49 @@
 
 Các lệnh dưới đây dùng Bash hoặc Zsh trên macOS, Linux hoặc WSL. Chạy trong cùng môi trường với Codex. Máy cần có Git, OpenSSH, Codex và quyền đọc repo private này.
 
-### 1. Kiểm tra tài khoản GitHub
+### 1. Cấu hình hai tài khoản GitHub qua SSH
 
-Nếu máy đã có alias SSH cá nhân, chạy lệnh sau.
+| Phạm vi | SSH alias | Tài khoản GitHub | Repo mẫu |
+| --- | --- | --- | --- |
+| NoteX, NoteX EE và nhánh promote | `github.com-sotatek` | `Sotatek-DuongNguyen9` | `sota-labs/notex-interface` |
+| Skill cá nhân | `github.com-duonghoang` | `duonghoang231203` | `duonghoang231203/duong-task-flow` |
+
+Nếu máy chỉ dùng cho skill cá nhân, làm các bước dành cho `duonghoang`. Các tên file dưới đây là gợi ý cho máy mới. Nếu đã có khóa riêng cho từng tài khoản, giữ nguyên file và dùng đường dẫn tương ứng trong `IdentityFile`.
+
+#### Tạo khóa và đăng ký với GitHub
+
+Chỉ tạo khóa còn thiếu. Đặt mật khẩu bảo vệ khi được hỏi. Nếu SSH hỏi ghi đè khóa hiện có, chọn **n**.
 
 ```bash
-ssh -T git@github.com-duonghoang
+mkdir -p "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+ssh-keygen -t ed25519 -C "Sotatek-DuongNguyen9" -f "$HOME/.ssh/id_ed25519_sotatek"
+ssh-keygen -t ed25519 -C "duonghoang231203" -f "$HOME/.ssh/id_ed25519_duonghoang"
 ```
 
-Nếu chưa có alias, thêm khối dưới đây vào `~/.ssh/config`. Thay đường dẫn `IdentityFile` bằng đường dẫn khóa riêng trên máy mới, có khóa công khai tương ứng đã đăng ký với GitHub cá nhân. Giữ nguyên cấu hình tài khoản công ty.
+Đăng nhập lần lượt từng tài khoản, kiểm tra username rồi vào [GitHub → Settings → SSH and GPG keys](https://github.com/settings/keys). Chọn **New SSH key → Authentication Key**, đặt tên theo máy và dán đúng một dòng khóa công khai tương ứng.
+
+```bash
+# Tài khoản Sotatek-DuongNguyen9
+cat "$HOME/.ssh/id_ed25519_sotatek.pub"
+
+# Tài khoản duonghoang231203
+cat "$HOME/.ssh/id_ed25519_duonghoang.pub"
+```
+
+Chỉ sao chép file có đuôi `.pub`. Giữ khóa riêng trên máy, ngoài repo. Nếu tổ chức yêu cầu SSO, cấp quyền cho khóa công ty qua **Configure SSO**.
+
+#### Khai báo alias trong OpenSSH
+
+Mở `~/.ssh/config`. Thêm hoặc cập nhật hai khối sau trước quy tắc chung `Host *`. Giữ các host khác và tránh khai báo trùng alias.
 
 ```sshconfig
+Host github.com-sotatek
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_sotatek
+  IdentitiesOnly yes
+
 Host github.com-duonghoang
   HostName github.com
   User git
@@ -24,7 +56,44 @@ Host github.com-duonghoang
   IdentitiesOnly yes
 ```
 
-Chạy lại lệnh kiểm tra. Chỉ tiếp tục khi thấy **Hi duonghoang231203!** GitHub có thể trả mã 1 kèm thông báo không hỗ trợ shell dù xác thực thành công. Nếu thấy tài khoản khác, kiểm tra lại khóa SSH.
+```bash
+chmod 600 "$HOME/.ssh/config"
+ssh -T git@github.com-sotatek
+ssh -T git@github.com-duonghoang
+```
+
+Lần đầu kết nối, đối chiếu [fingerprint SSH của GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) trước khi chấp nhận. Chạy từng lệnh riêng. Kết quả lần lượt phải có **Hi Sotatek-DuongNguyen9!** và **Hi duonghoang231203!**. [GitHub có thể trả mã 1 dù xác thực thành công](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection).
+
+Nếu Codex không thể nhập mật khẩu khóa, dùng `ssh-add` với đường dẫn khóa tương ứng trong phiên có SSH agent mà Codex sử dụng. Nếu gặp sai tài khoản, dừng trước khi push. Kiểm tra `ssh -G github.com-sotatek | grep '^identityfile '` và làm tương tự với alias cá nhân. Kiểm tra cả các khóa khai báo trong `Host *`.
+
+#### Chọn đúng remote theo repo
+
+Với repo mới, dùng URL chứa alias ngay khi clone. Lệnh clone skill nằm ở bước 2. Với NoteX FE, dùng lệnh sau nếu cần clone dự án.
+
+```bash
+git clone git@github.com-sotatek:sota-labs/notex-interface.git
+```
+
+Với repo đã clone, chạy `git remote -v` trong thư mục tương ứng. Nếu origin dùng host chung, chọn **một** lệnh phù hợp sau khi xác nhận đúng owner/repo.
+
+```bash
+# Chỉ chạy trong repo NoteX FE
+git remote set-url origin git@github.com-sotatek:sota-labs/notex-interface.git
+```
+
+```bash
+# Chỉ chạy trong repo skill cá nhân
+git remote set-url origin git@github.com-duonghoang:duonghoang231203/duong-task-flow.git
+```
+
+Trước khi push, kiểm tra URL push thực tế và quyền đọc repo.
+
+```bash
+git remote get-url --push --all origin
+git ls-remote origin HEAD
+```
+
+Nếu có nhiều URL push hoặc alias sai, kiểm tra `git config --get-all remote.origin.pushurl` trước khi tiếp tục. SSH xác định tài khoản kết nối. Tên và email tác giả commit do `git config user.name` và `git config user.email` quyết định riêng.
 
 ### 2. Clone skill
 
