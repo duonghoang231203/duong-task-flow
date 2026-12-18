@@ -78,30 +78,119 @@ Codex giữ phần chốt phạm vi, tích hợp và nghiệm thu. Với phần 
 
 > Sửa lỗi lưu bộ lọc và bổ sung trạng thái rỗng. Trước khi code, cho biết phần nào giao DeepSeek, phần nào cần làm tuần tự. Cuối cùng báo kết quả kiểm thử.
 
-### Cài và kiểm tra DeepSeek Worker
+## Cấu hình DeepSeek trên máy mới
 
-Cài riêng DeepSeek Harness (`dsh`) và skill `adaptive-agent-orchestrator` để có đầy đủ quy trình điều phối. Ba file Python trong [scripts](scripts) lấy từ [Adaptive Agent Orchestrator Kit phiên bản 6f9b4d4](https://github.com/SonK4m3/adaptive-agent-orchestrator-kit/tree/6f9b4d455fb757fe819be20082adc97c0d30b55f/scripts) theo [giấy phép MIT](scripts/LICENSE).
+Thực hiện sau khi clone skill. Wrapper gọi lệnh `dsh` bằng profile `headless`. Hướng dẫn đã được kiểm tra với DSH `0.3.0-rc.2` trên macOS. Nếu dùng WSL, cài các công cụ trong cùng môi trường chạy Codex.
 
-Dùng Python 3.11 trở lên. Chạy từ thư mục repo skill. Lệnh sau giữ nguyên các file đã tồn tại. Nếu có bản cũ, so sánh trước khi cập nhật cả bộ.
+### 1. Cài DeepSeek Harness
+
+Nếu đã có `dsh` trong PATH, bỏ qua bước cài npm. Nếu chưa có, cài Node.js và npm theo [hướng dẫn của DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Kiểm tra phiên bản Node.js tương thích trước khi cài CLI.
 
 ```bash
+node --version
+npm view @deepseek-ai/dsh engines
+npm install -g @deepseek-ai/dsh
+```
+
+Kiểm tra trong terminal của môi trường chạy Codex. Dùng Python 3.11 trở lên.
+
+```bash
+command -v dsh
+dsh --version
+python3 --version
+```
+
+Skill [adaptive-agent-orchestrator](https://github.com/SonK4m3/adaptive-agent-orchestrator-kit) bổ sung quy tắc phân công. Có thể kiểm tra wrapper độc lập trước khi cài skill điều phối.
+
+### 2. Cài wrapper và hai module đi kèm
+
+Ba file trong [scripts](scripts) lấy từ [Adaptive Agent Orchestrator Kit phiên bản 6f9b4d4](https://github.com/SonK4m3/adaptive-agent-orchestrator-kit/tree/6f9b4d455fb757fe819be20082adc97c0d30b55f/scripts) theo [giấy phép MIT](scripts/LICENSE).
+
+```bash
+src="$HOME/.agents/skills/duong-task-flow/scripts"
 dest="${CODEX_HOME:-$HOME/.codex}/scripts"
 mkdir -p "$dest"
-cp -n scripts/deepseek_worker.py scripts/process_guard.py scripts/agent_usage.py "$dest/"
-dsh --version
+for file in deepseek_worker.py process_guard.py agent_usage.py; do
+  cp -n "$src/$file" "$dest/"
+  cmp "$src/$file" "$dest/$file" || echo "Kiểm tra lại $file trước khi tiếp tục"
+done
 python3 "$dest/deepseek_worker.py" --help
 ```
 
-Chạy `dsh web`, mở **Models** và cấu hình khóa cho `deepseek-official` trên máy cá nhân. Có thể dùng biến môi trường `DEEPSEEK_API_KEY` trong tiến trình khởi chạy Codex. Không lưu khóa trong repo hay gửi qua chat.
+Nếu clone ở nơi khác, sửa `src` cho đúng. Lệnh giữ nguyên file cũ. Khi có khác biệt, so sánh và cập nhật đồng bộ cả bộ sau khi sao lưu. Thực hiện lại bước này sau khi pull nếu thư mục scripts thay đổi.
 
-Kiểm tra kết nối bằng một yêu cầu thật có thể phát sinh phí API.
+### 3. Lưu API key trên máy cá nhân
+
+Tạo khóa tại [DeepSeek Platform](https://platform.deepseek.com/api_keys). Chạy lệnh sau rồi mở địa chỉ localhost mà terminal hiển thị.
+
+```bash
+dsh web
+```
+
+Trong **Models**, chọn `deepseek-official`, nhập khóa vào ô API key và lưu. Dùng cùng tài khoản hệ điều hành và cùng `DSH_HOME` cho Web và Codex. Chỉ nhập khóa trong giao diện quản lý thông tin xác thực. Không đưa khóa vào chat, câu lệnh, README, file YAML của profile hoặc Git. Không sao chép cả kho thông tin xác thực từ máy khác.
+
+### 4. Cho phép headless đọc khóa đã lưu
+
+Mở terminal thứ hai. Kiểm tra riêng trạng thái plugin, tránh in toàn bộ cấu hình ra màn hình.
+
+```bash
+dsh --profile headless --dump-config | grep -A2 'id: credentials'
+```
+
+Nếu thấy `disabled: false`, chuyển sang bước 5. Nếu thấy `disabled: true`, mở file sau bằng trình soạn thảo.
+
+```bash
+patch_file="${DSH_HOME:-$HOME/.dsh}/profiles/headless/cordis.patch.yml"
+cp -n "$patch_file" "$patch_file.bak" && nano "$patch_file"
+```
+
+Nếu nội dung ngoài các dòng chú thích chỉ là `[]`, thay `[]` bằng đoạn bên dưới. Nếu đã có danh sách YAML, sửa mục `credentials` hiện có hoặc thêm mục này ở cùng cấp. Giữ các mục khác và tránh khai báo trùng.
+
+```yaml
+- id: credentials
+  disabled: false
+```
+
+Lưu file rồi chạy lại lệnh kiểm tra. Nếu không có plugin hoặc đường dẫn khác, kiểm tra phiên bản và [tài liệu DSH](https://github.com/deepseek-ai/deepseek-harness) trước khi sửa. Thay đổi này áp dụng cho các phiên headless dùng chung profile trên máy.
+
+### 5. Kiểm tra kết nối và khả năng viết code
+
+Mỗi lần thử gửi một yêu cầu thật, có thể phát sinh phí DeepSeek. Chạy trong thư mục tạm và bỏ biến môi trường khỏi tiến trình thử để xác minh DSH đọc được khóa đã lưu.
 
 ```bash
 worker="${CODEX_HOME:-$HOME/.codex}/scripts/deepseek_worker.py"
-(cd "$(mktemp -d)" && printf '%s\n' 'Reply only READY' | python3 "$worker" --permission-mode read-only --timeout-seconds 60)
+(cd "$(mktemp -d)" && printf '%s\n' 'Reply only READY' |
+  env -u DEEPSEEK_API_KEY python3 "$worker" --permission-mode read-only --timeout-seconds 60)
 ```
 
-Kết quả mong đợi là `status=completed`, `exit_code=0` và `answer=READY`. Nếu gặp `MISSING_CREDENTIAL`, kiểm tra lại khóa trong DSH. Khi DeepSeek không khả dụng, Codex báo lý do và có thể tự triển khai. Thêm “chỉ dùng DeepSeek để code” nếu muốn dừng phần viết code khi đó.
+Kiểm tra JSON có `status=completed`, `exit_code=0` và `answer=READY`. Sau đó thử giao một tác vụ ghi file độc lập.
+
+```bash
+worker="${CODEX_HOME:-$HOME/.codex}/scripts/deepseek_worker.py"
+(
+  set -e
+  cd "$(mktemp -d)"
+  git init -q
+  printf '%s\n' 'Create only add.py containing exactly one line: def add(a, b): return a + b' |
+    env -u DEEPSEEK_API_KEY python3 "$worker" --permission-mode workspace-write --timeout-seconds 90
+  grep -Fx 'def add(a, b): return a + b' add.py
+  git status --short
+)
+```
+
+Kết quả mong đợi là worker hoàn thành, dòng code khớp và Git chỉ liệt kê `?? add.py`. Mở phiên Codex mới để sử dụng.
+
+### Xử lý lỗi
+
+| Triệu chứng | Cách kiểm tra |
+| --- | --- |
+| `dsh CLI not found` | Kiểm tra PATH của Codex, mở lại ứng dụng sau khi cài CLI. |
+| `ModuleNotFoundError` | Kiểm tra ba file Python nằm cùng thư mục và đúng phiên bản. |
+| `MISSING_CREDENTIAL` hoặc Web chạy được nhưng worker báo `protocol` | Kiểm tra bước 3 và 4. Trong thư mục tạm, thử `env -u DEEPSEEK_API_KEY dsh headless 'Reply only READY'` để xem lỗi gốc. |
+| Lỗi xác thực hoặc hết số dư | Kiểm tra khóa, tài khoản và số dư trên DeepSeek Platform. |
+| Đọc được nhưng không tạo được file | Kiểm tra thư mục làm việc, quyền ghi và chính sách sandbox. Giữ nguyên các giới hạn bảo vệ. |
+
+Khi DeepSeek không khả dụng, Codex báo lý do và có thể tự triển khai. Thêm “chỉ dùng DeepSeek để code” nếu muốn dừng phần viết code khi đó.
 
 ## Cập nhật
 
