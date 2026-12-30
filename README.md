@@ -153,7 +153,7 @@ Quy tắc áp dụng trong phiên Codex, không cài Git hook theo dõi commit b
 
 ## Phân công khi bắt đầu code
 
-Codex giữ phần chốt phạm vi, tích hợp và nghiệm thu. Với phần đã rõ và được phép chia sẻ, ưu tiên DeepSeek viết code và test. Các phần độc lập có thể chạy song song. Việc nhỏ hoặc cần sửa cùng một luồng có thể do Codex xử lý trực tiếp.
+DeepSeek mặc định viết code và test, kể cả việc nhỏ. Dương đã cho phép gửi phần source cần thiết sang DeepSeek cho các task của mình mà không cần hỏi lại. Chỉ gửi dữ liệu trong phạm vi task, loại trừ bí mật và tuân thủ hạn chế của repo. Codex chốt phạm vi, điều phối, tích hợp và nghiệm thu.
 
 > Sửa lỗi lưu bộ lọc và bổ sung trạng thái rỗng. Trước khi code, cho biết phần nào giao DeepSeek, phần nào cần làm tuần tự. Cuối cùng báo kết quả kiểm thử.
 
