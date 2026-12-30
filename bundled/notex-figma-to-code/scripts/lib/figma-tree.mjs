@@ -41,10 +41,8 @@ export const pxOrPct = (v) => {
   return value;
 };
 
-// A node that paints nothing:
-isible: false, opacity 0, or — from the patched plugin — an
-// bsoluteRenderBounds of null. That last one is what lets the manual
-isible:false edit go away.
+// A node that paints nothing: isible: false, opacity 0, or — from the patched plugin — an
+// bsoluteRenderBounds of null. That last one is what lets the manual isible:false edit go away.
 export const isHidden = (node) =>
   node.visible === false ||
   Number(node.styles?.opacity ?? node.opacity) === 0 ||
