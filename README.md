@@ -2,9 +2,11 @@
 
 `$duong-task-flow` giúp Codex chọn các bước phù hợp với yêu cầu, từ phân tích ticket, đối chiếu Figma và API đến sửa lỗi, kiểm thử và bàn giao. Nếu chỉ yêu cầu phân tích, Codex dừng trước khi sửa code.
 
-## Cài trên máy khác
+## Cài trên máy mới
 
 Các lệnh dưới đây dùng Bash hoặc Zsh trên macOS, Linux hoặc WSL. Chạy trong cùng môi trường với Codex. Máy cần có Git, OpenSSH, Codex và quyền đọc repo private này.
+
+Trên máy mới, làm lần lượt các bước 1–4 rồi [cấu hình DeepSeek](#cấu-hình-deepseek-trên-máy-mới) để dùng worker. Chỉ cần một lần clone để có cả workflow và skill Figma. Các ví dụ dùng thư mục mặc định `~/.codex`. Nếu đặt `CODEX_HOME` riêng, thay các đường dẫn `~/.codex` trong lệnh và trong bản AGENTS.md đang dùng cho khớp.
 
 ### 1. Cấu hình hai tài khoản GitHub qua SSH
 
@@ -95,33 +97,47 @@ git ls-remote origin HEAD
 
 Nếu có nhiều URL push hoặc alias sai, kiểm tra `git config --get-all remote.origin.pushurl` trước khi tiếp tục. SSH xác định tài khoản kết nối. Tên và email tác giả commit do `git config user.name` và `git config user.email` quyết định riêng.
 
-### 2. Clone skill
+### 2. Clone workflow và skill Figma
+
+Sau khi SSH xác nhận tài khoản `duonghoang231203`, chạy các lệnh sau. Nếu đã có repo ở đường dẫn này, chuyển đến [Cập nhật](#cập-nhật). Nếu từng cài trong `~/.agents/skills`, kiểm tra thay đổi local và chuyển bản cũ sang đường dẫn dưới đây trước khi tiếp tục để tránh hai bản trùng tên.
 
 ```bash
-mkdir -p "$HOME/.agents/skills"
-git clone git@github.com-duonghoang:duonghoang231203/duong-task-flow.git "$HOME/.agents/skills/duong-task-flow"
+mkdir -p "$HOME/.codex/skills"
+git clone --branch main git@github.com-duonghoang:duonghoang231203/duong-task-flow.git "$HOME/.codex/skills/duong-task-flow"
 ```
 
-Nếu đã cài ở `~/.codex/skills/duong-task-flow` như máy gốc, giữ bản đó và dùng đúng đường dẫn khi cấu hình hoặc cập nhật. Tránh cài hai bản cùng tên.
+### 3. Bật quy tắc tự động cho Codex
 
-### 3. Tự động áp dụng cho các dự án
-
-Repo chứa skill và [cấu hình cho phép gọi tự động](agents/openai.yaml). Để Codex áp dụng mặc định như máy gốc, chạy đoạn sau một lần. Đoạn lệnh giữ nội dung hiện có và bỏ qua nếu file đã nhắc đến skill.
+Đọc [AGENTS.md](AGENTS.md) trước khi áp dụng toàn máy. File này chứa quy tắc cho task kỹ thuật, link Figma trong NoteX, ECC và Orca. Các plugin và công cụ bên ngoài cần được cài riêng nếu sử dụng.
 
 ```bash
-codex_dir="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$codex_dir"
-if ! grep -Fq '$duong-task-flow' "$codex_dir/AGENTS.md" 2>/dev/null; then
-  cat >> "$codex_dir/AGENTS.md" <<'RULE'
-
-## Personal engineering workflow
-
-For software engineering tasks, automatically read and apply $duong-task-flow from ~/.agents/skills/duong-task-flow/SKILL.md, even when the user does not name it. Match the requested stage, respect explicit instructions and repository rules, and skip unrelated requests.
-RULE
+rules="$HOME/.codex/skills/duong-task-flow/AGENTS.md"
+target="$HOME/.codex/AGENTS.md"
+if [ -e "$target" ] || [ -L "$target" ]; then
+  diff -u "$target" "$rules"
+else
+  cp -n "$rules" "$target" && cmp "$rules" "$target"
 fi
 ```
 
-Mở phiên Codex mới trong dự án cần làm. Nếu máy dùng `AGENTS.override.md` ở cấp cá nhân, kiểm tra quy tắc trong file đang có hiệu lực. Quyền Jira, Figma và các kết nối khác cần thiết lập riêng trên máy mới.
+Nếu đã có file, lệnh chỉ hiển thị khác biệt. Mã thoát 1 của `diff` nghĩa là hai bản khác nhau. Giữ các quy tắc riêng của máy và gộp những mục còn thiếu, đặc biệt là **Personal engineering workflow** và **Figma links in NoteX**. Mở phiên Codex mới sau khi lưu.
+
+### 4. Chuẩn bị công cụ Figma cho NoteX Web và EE
+
+Dùng Node.js 22 và npm. Workflow ưu tiên bản `notex-figma-to-code` cài riêng nếu có, sau đó dùng [bản đi kèm](bundled/notex-figma-to-code/SKILL.md). Lệnh sau cài thư viện và chạy kiểm thử mẫu cho đúng bản được chọn.
+
+```bash
+SKILL="$HOME/.codex/skills/notex-figma-to-code"
+if [ ! -f "$SKILL/SKILL.md" ]; then
+  SKILL="$HOME/.codex/skills/duong-task-flow/bundled/notex-figma-to-code"
+fi
+npm ci --ignore-scripts --prefix "$SKILL/scripts" &&
+  node "$SKILL/scripts/selftest.mjs"
+```
+
+Kết quả mong đợi là `0 failed`. Để đọc thiết kế thật, kết nối Figma MCP trong Codex bằng tài khoản có quyền xem file. Để so sánh giao diện, cài dependencies theo README của dự án NoteX và chạy `./node_modules/.bin/playwright install chromium` từ thư mục gốc dự án có Playwright. Self-test chỉ dùng dữ liệu mẫu.
+
+**Kiểm tra tự kích hoạt.** Mở phiên mới trong repo NoteX Web hoặc EE, chỉ gửi một link frame Figma. Trong nhật ký, kiểm tra Codex đọc `duong-task-flow/SKILL.md` rồi `notex-figma-to-code/SKILL.md`. Nếu chưa có nhiệm vụ cụ thể, Codex sẽ hỏi bạn muốn làm gì với frame và giữ nguyên source.
 
 ## Cách sử dụng
 
@@ -186,7 +202,7 @@ Skill [adaptive-agent-orchestrator](https://github.com/SonK4m3/adaptive-agent-or
 Ba file trong [scripts](scripts) lấy từ [Adaptive Agent Orchestrator Kit phiên bản 6f9b4d4](https://github.com/SonK4m3/adaptive-agent-orchestrator-kit/tree/6f9b4d455fb757fe819be20082adc97c0d30b55f/scripts) theo [giấy phép MIT](scripts/LICENSE).
 
 ```bash
-src="$HOME/.agents/skills/duong-task-flow/scripts"
+src="${CODEX_HOME:-$HOME/.codex}/skills/duong-task-flow/scripts"
 dest="${CODEX_HOME:-$HOME/.codex}/scripts"
 mkdir -p "$dest"
 for file in deepseek_worker.py process_guard.py agent_usage.py; do
@@ -274,17 +290,13 @@ Khi DeepSeek không khả dụng, Codex báo lý do và có thể tự triển k
 ## Cập nhật
 
 ```bash
-git -C "$HOME/.agents/skills/duong-task-flow" pull --ff-only
+git -C "$HOME/.codex/skills/duong-task-flow" pull --ff-only
 ```
 
-Mở phiên mới sau khi cập nhật. Nếu Git báo lịch sử phân kỳ, kiểm tra thay đổi local trước khi đồng bộ. Muốn ngừng áp dụng mặc định, xóa riêng quy tắc vừa thêm trong `AGENTS.md`. Skill vẫn có thể được Codex chọn khi phù hợp.
+Nếu Git báo lịch sử phân kỳ, kiểm tra thay đổi local trước khi đồng bộ. Sau khi pull, kiểm tra các phần sau.
 
-## Figma cho NoteX Web và EE
+- Chạy lại bước 3 để so sánh và gộp quy tắc mới. Bản sao trong `~/.codex/AGENTS.md` không tự cập nhật.
+- Nếu công cụ Figma thay đổi, chạy lại bước 4. Bản cài riêng cần cập nhật riêng nếu vẫn muốn ưu tiên nó.
+- Nếu wrapper DeepSeek thay đổi, đối chiếu ba file theo mục cài wrapper rồi mở phiên Codex mới.
 
-Workflow dùng [skill đi kèm](bundled/notex-figma-to-code/SKILL.md) khi chưa có bản cài riêng. Trên macOS với Node 22, chạy từ thư mục repo này để chuẩn bị công cụ so sánh giao diện. Hai script trình duyệt dùng Playwright và Chromium của dự án NoteX.
-
-```sh
-SKILL="$PWD/bundled/notex-figma-to-code"
-npm ci --ignore-scripts --prefix "$SKILL/scripts"
-node "$SKILL/scripts/selftest.mjs"
-```
+Muốn ngừng tự kích hoạt, chỉ gỡ các mục tương ứng trong `~/.codex/AGENTS.md`. Vẫn có thể gọi skill theo tên.
