@@ -1,0 +1,5 @@
+{
+  "_doc": "Approved Figma→code deviations. figma-box-diff.mjs loads this file by default and prints a match as an 'accepted' note instead of a failure. Add an entry only after the deviation is approved (date + who) — see references/accepted-deviations.md. An unapproved deviation stays a failure and goes to the deviation report.",
+  "colors": [],
+  "values": []
+}

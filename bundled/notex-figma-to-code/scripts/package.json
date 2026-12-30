@@ -1,0 +1,15 @@
+{
+  "name": "notex-figma-to-code-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Helper scripts for the notex-figma-to-code skill: box spec builder, layout/spacing tree, box diff, pixel diff, SVG optimisation, self-test and eval runner.",
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "svgo": "^3.3.2"
+  },
+  "scripts": {
+    "selftest": "node selftest.mjs",
+    "evals": "node run-evals.mjs"
+  }
+}

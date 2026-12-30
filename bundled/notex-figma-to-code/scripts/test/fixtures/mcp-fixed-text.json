@@ -1,0 +1,28 @@
+[
+  {
+    "bounds": { "height": 20, "width": 291, "x": 0, "y": 0 },
+    "children": [
+      {
+        "bounds": { "height": 20, "width": 240, "x": 0, "y": 0 },
+        "characters": "Biên bản hội nghị kỳ họp quốc hội khoá",
+        "id": "2:2",
+        "name": "Biên bản hội nghị kỳ họp quốc hội khoá",
+        "styles": {
+          "fillStyle": "Main Color/Light/Primary",
+          "fills": ["#101010"],
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontStyle": "Regular",
+          "fontWeight": 400,
+          "lineHeight": { "unit": "PIXELS", "value": 20 },
+          "textStyle": "Caption/Regular"
+        },
+        "type": "TEXT"
+      }
+    ],
+    "id": "2:1",
+    "name": "title",
+    "styles": { "padding": { "bottom": 0, "left": 0, "right": 0, "top": 0 } },
+    "type": "FRAME"
+  }
+]

@@ -278,3 +278,13 @@ git -C "$HOME/.agents/skills/duong-task-flow" pull --ff-only
 ```
 
 Mở phiên mới sau khi cập nhật. Nếu Git báo lịch sử phân kỳ, kiểm tra thay đổi local trước khi đồng bộ. Muốn ngừng áp dụng mặc định, xóa riêng quy tắc vừa thêm trong `AGENTS.md`. Skill vẫn có thể được Codex chọn khi phù hợp.
+
+## Figma cho NoteX Web và EE
+
+Workflow dùng [skill đi kèm](bundled/notex-figma-to-code/SKILL.md) khi chưa có bản cài riêng. Trên macOS với Node 22, chạy từ thư mục repo này để chuẩn bị công cụ so sánh giao diện. Hai script trình duyệt dùng Playwright và Chromium của dự án NoteX.
+
+```sh
+SKILL="$PWD/bundled/notex-figma-to-code"
+npm ci --ignore-scripts --prefix "$SKILL/scripts"
+node "$SKILL/scripts/selftest.mjs"
+```

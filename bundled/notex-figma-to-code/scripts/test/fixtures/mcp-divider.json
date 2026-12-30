@@ -1,0 +1,35 @@
+[
+  {
+    "bounds": { "height": 15, "width": 58, "x": 0, "y": 0 },
+    "children": [
+      {
+        "bounds": { "height": 14, "width": 58, "x": 0, "y": 0 },
+        "characters": "Thư ký Nam",
+        "id": "3:2",
+        "name": "Thư ký Nam",
+        "styles": {
+          "fillStyle": "Main Color/Grey",
+          "fills": ["#868686"],
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontStyle": "Regular",
+          "fontWeight": 400,
+          "lineHeight": { "unit": "PIXELS", "value": 14 },
+          "textStyle": "Tiny/Regular"
+        },
+        "type": "TEXT"
+      },
+      {
+        "bounds": { "height": 0, "width": 58, "x": 0, "y": 14 },
+        "id": "3:3",
+        "name": "Line 290",
+        "styles": { "strokeStyle": "Main Color/Grey", "strokes": ["#9f9f9f"] },
+        "type": "LINE"
+      }
+    ],
+    "id": "3:1",
+    "name": "name",
+    "styles": { "padding": { "bottom": 0, "left": 0, "right": 0, "top": 0 } },
+    "type": "FRAME"
+  }
+]

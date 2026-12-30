@@ -1,0 +1,132 @@
+[
+  {
+    "id": "1:1",
+    "name": "card",
+    "type": "FRAME",
+    "bounds": { "x": 0, "y": 0, "width": 375, "height": 200 },
+    "absoluteBoundingBox": { "x": 1000, "y": 2000, "width": 375, "height": 200 },
+    "styles": {
+      "layoutMode": "VERTICAL",
+      "padding": { "top": 16, "right": 16, "bottom": 16, "left": 16 },
+      "itemSpacing": 8,
+      "fills": ["#FFFFFF"],
+      "fillStyle": "Surface/Default",
+      "cornerRadius": 12,
+      "boundVariables": {
+        "fills": [
+          {
+            "id": "VariableID:1",
+            "name": "Surface/Default",
+            "collection": "Color",
+            "resolvedType": "COLOR",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "1:2",
+        "name": "button",
+        "type": "INSTANCE",
+        "bounds": { "x": 16, "y": 16, "width": 343, "height": 48 },
+        "absoluteBoundingBox": { "x": 1016, "y": 2016, "width": 343, "height": 48 },
+        "component": {
+          "name": "Type=Primary, Size=M",
+          "set": "Button",
+          "key": "abc123",
+          "properties": { "Type": "Primary", "Size": "M" }
+        },
+        "styles": {
+          "layoutMode": "HORIZONTAL",
+          "padding": { "top": 12, "right": 16, "bottom": 12, "left": 16 },
+          "itemSpacing": 8,
+          "cornerRadius": 8,
+          "fills": ["#0F62FE"],
+          "fillStyle": "Primary/Default"
+        }
+      },
+      {
+        "id": "1:3",
+        "name": "title",
+        "type": "TEXT",
+        "characters": "Bien ban hoi nghi",
+        "bounds": { "x": 16, "y": 72, "width": 343, "height": 20 },
+        "absoluteBoundingBox": { "x": 1016, "y": 2072, "width": 343, "height": 20 },
+        "absoluteRenderBounds": { "x": 1016, "y": 2072, "width": 343, "height": 20 },
+        "styles": {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": 400,
+          "lineHeight": { "unit": "PIXELS", "value": 20 },
+          "fills": ["#1F1F1F"],
+          "fillStyle": "Text/Primary",
+          "textTruncation": "ENDING",
+          "maxLines": 1,
+          "textAutoResize": "HEIGHT"
+        }
+      },
+      {
+        "id": "1:4",
+        "name": "dot",
+        "type": "ELLIPSE",
+        "bounds": { "x": 16, "y": 92, "width": 8, "height": 8 },
+        "absoluteBoundingBox": { "x": 1016, "y": 2092, "width": 8, "height": 8 },
+        "absoluteRenderBounds": null,
+        "styles": { "fills": ["#DA1E28"] }
+      },
+      {
+        "id": "1:5",
+        "name": "row",
+        "type": "FRAME",
+        "bounds": { "x": 16, "y": 92, "width": 343, "height": 40 },
+        "absoluteBoundingBox": { "x": 1016, "y": 2092, "width": 343, "height": 40 },
+        "absoluteRenderBounds": { "x": 1016, "y": 2092, "width": 343, "height": 40 },
+        "styles": {
+          "layoutMode": "HORIZONTAL",
+          "padding": { "top": 8, "right": 0, "bottom": 8, "left": 0 },
+          "itemSpacing": 8,
+          "cornerRadius": 8,
+          "fills": ["#F4F4F4"],
+          "boundVariables": {
+            "fills": [
+              {
+                "id": "VariableID:2",
+                "name": "Layer/Subtle",
+                "collection": "Color",
+                "resolvedType": "COLOR",
+                "value": "#F4F4F4"
+              }
+            ],
+            "cornerRadius": {
+              "id": "VariableID:3",
+              "name": "Radius/MD",
+              "collection": "Radius",
+              "resolvedType": "FLOAT",
+              "value": 8
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "1:6",
+            "name": "label",
+            "type": "TEXT",
+            "characters": "Thu ky",
+            "bounds": { "x": 0, "y": 8, "width": 343, "height": 24 },
+            "absoluteBoundingBox": { "x": 1016, "y": 2100, "width": 343, "height": 24 },
+            "styles": {
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": 500,
+              "lineHeight": { "unit": "PIXELS", "value": 24 },
+              "fills": ["#1F1F1F"],
+              "textTruncation": "DISABLED",
+              "textAutoResize": "WIDTH_AND_HEIGHT"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

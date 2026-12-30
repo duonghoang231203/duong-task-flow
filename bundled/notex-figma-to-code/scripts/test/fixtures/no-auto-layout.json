@@ -1,0 +1,8 @@
+[{"id":"1","name":"Note item","type":"FRAME","bounds":{"x":0,"y":0,"width":343,"height":50},"styles":{"fills":["#F6F6F6"],"cornerRadius":16},
+ "children":[
+  {"id":"2","name":"Badge","type":"FRAME","bounds":{"x":12,"y":9,"width":32,"height":32},"styles":{"cornerRadius":24}, "children":[{"id":"2a","name":"DOC","type":"TEXT","bounds":{"x":4,"y":11,"width":24,"height":10},"styles":{"fontSize":8}}]},
+  {"id":"3","name":"Body","type":"FRAME","bounds":{"x":56,"y":7,"width":243,"height":36},"styles":{},
+   "children":[{"id":"3a","name":"Title","type":"TEXT","bounds":{"x":0,"y":0,"width":243,"height":20},"styles":{"fontSize":14,"lineHeight":{"unit":"PIXELS","value":20}}},
+               {"id":"3b","name":"Meta","type":"TEXT","bounds":{"x":0,"y":22,"width":195,"height":14},"styles":{"fontSize":10,"lineHeight":{"unit":"PIXELS","value":14}}}]},
+  {"id":"4","name":"more","type":"INSTANCE","bounds":{"x":311,"y":15,"width":20,"height":20},"styles":{},"children":[{"id":"4a","name":"Vector","type":"VECTOR","bounds":{"x":0,"y":0,"width":20,"height":20},"styles":{}}]}
+ ]}]

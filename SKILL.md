@@ -24,6 +24,12 @@ Trả lời tiếng Việt ngắn gọn trừ khi người dùng chọn ngôn ng
 5. Khi nguồn mâu thuẫn, nêu hiện trạng, tác động, phương án đề xuất và câu hỏi ngắn có thể gửi BA/BE/Designer. Chỉ hỏi khi lựa chọn làm thay đổi đáng kể kết quả. Tiếp tục phần độc lập đã rõ.
 6. Với task lớn, tóm tắt phần làm, phần loại trừ, thứ tự, phụ thuộc, rủi ro và cách nghiệm thu. Không tự thêm bước chờ duyệt.
 
+## Figma cho NoteX
+
+Khi task UI của NoteX Web hoặc EE cần đối chiếu thiết kế từ link, frame, node ID hoặc ticket TOPX có Figma, đọc và áp dụng [notex-figma-to-code](../notex-figma-to-code/SKILL.md) trước khi lập kế hoạch hoặc giao việc. Nếu chưa cài riêng, đọc [bản đi kèm](bundled/notex-figma-to-code/SKILL.md) và đặt SKILL trỏ tới thư mục đó khi chạy script. Bỏ qua khi chỉ sửa logic, không có thiết kế liên quan hoặc làm native.
+- Giữ điểm dừng ở trên. Phân tích, review và preview chỉ dùng các bước cần thiết, không tự sửa source. Khi triển khai, chuyển đúng node, token, component và tiêu chí cho worker. Codex kiểm tra kết quả render và ghi rõ phần chưa đo được.
+- Nếu thiếu skill hoặc công cụ, dùng dữ liệu Figma và tài liệu repo có sẵn, báo phần bị giới hạn và tiếp tục việc độc lập.
+
 ## Khi bắt đầu code, ưu tiên DeepSeek
 
 Áp dụng khi được giao triển khai, sửa lỗi, viết test hoặc port. Nếu có `$adaptive-agent-orchestrator`, đọc skill đó và `references/deepseek-first.md` trước khi phân công. Tôn trọng lựa chọn model và ngân sách cụ thể của Dương. Ưu tiên đúng yêu cầu, sau đó thời gian, rồi tổng chi phí.

@@ -1,0 +1,9 @@
+[{"id":"1","name":"Sheet","type":"FRAME","bounds":{"x":0,"y":0,"width":375,"height":200},"styles":{},
+ "children":[
+  {"id":"2","name":"Title","type":"TEXT","bounds":{"x":16,"y":16,"width":343,"height":24},"styles":{"fontSize":18,"lineHeight":{"unit":"PIXELS","value":24}}},
+  {"id":"3","name":"Invite","type":"FRAME","bounds":{"x":16,"y":54,"width":343,"height":48},"styles":{}, "children":[]},
+  {"id":"4","name":"Label","type":"TEXT","bounds":{"x":16,"y":112.5,"width":343,"height":20},"styles":{"fontSize":14}},
+  {"id":"5","name":"Stack","type":"FRAME","bounds":{"x":16,"y":140,"width":60,"height":40},"styles":{},
+   "children":[{"id":"6","name":"Avatar A","type":"ELLIPSE","bounds":{"x":0,"y":0,"width":40,"height":40},"styles":{}},
+               {"id":"7","name":"Avatar B","type":"ELLIPSE","bounds":{"x":20,"y":0,"width":40,"height":40},"styles":{}}]}
+ ]}]

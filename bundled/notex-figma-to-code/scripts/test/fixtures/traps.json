@@ -1,0 +1,7 @@
+[{"id":"1","name":"Card","type":"FRAME","bounds":{"x":100,"y":100,"width":300,"height":80},"styles":{},
+ "children":[
+  {"id":"2","name":"Title","type":"TEXT","bounds":{"x":16,"y":16,"width":200,"height":20},"styles":{"fontSize":14,"textTruncation":"DISABLED"}},
+  {"id":"3","name":"auto-record","type":"FRAME","visible":false,"bounds":{"x":0,"y":0,"width":10,"height":10},"styles":{}},
+  {"id":"4","name":"Icon","type":"INSTANCE","bounds":{"x":260,"y":28,"width":24,"height":24},"styles":{},
+   "children":[{"id":"5","name":"Vector","type":"VECTOR","bounds":{"x":3,"y":3,"width":18,"height":18},"styles":{}}]}
+ ]}]

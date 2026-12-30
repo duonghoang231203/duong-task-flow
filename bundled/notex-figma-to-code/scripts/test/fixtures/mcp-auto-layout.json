@@ -1,0 +1,740 @@
+[
+ {
+  "bounds": {
+   "height": 50,
+   "width": 343,
+   "x": 0,
+   "y": 0
+  },
+  "children": [
+   {
+    "bounds": {
+     "height": 20,
+     "width": 20,
+     "x": 8,
+     "y": 18
+    },
+    "children": [
+     {
+      "bounds": {
+       "height": 18.33,
+       "width": 18.33,
+       "x": 0.83,
+       "y": 0.83
+      },
+      "id": "I46408:67759;46408:67538;25402:32424",
+      "name": "Ellipse 3",
+      "styles": {
+       "strokeStyle": "Main Color/Blue",
+       "strokes": [
+        "#3069fe"
+       ]
+      },
+      "type": "ELLIPSE"
+     }
+    ],
+    "id": "I46408:67759;46408:67538",
+    "name": "Checkbox",
+    "styles": {
+     "padding": {
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "top": 0
+     },
+     "layoutAlign": "INHERIT",
+     "layoutGrow": 0,
+     "layoutPositioning": "AUTO",
+     "layoutSizingHorizontal": "FIXED",
+     "layoutSizingVertical": "FIXED"
+    },
+    "type": "INSTANCE",
+    "visible": false
+   },
+   {
+    "bounds": {
+     "height": 34,
+     "width": 327,
+     "x": 8,
+     "y": 8
+    },
+    "children": [
+     {
+      "bounds": {
+       "height": 32,
+       "width": 32,
+       "x": 0,
+       "y": 1
+      },
+      "children": [
+       {
+        "bounds": {
+         "height": 32,
+         "width": 32,
+         "x": 0,
+         "y": -0.5
+        },
+        "id": "I46408:67759;46408:67540;51171:478741",
+        "name": "circle",
+        "styles": {
+         "fillStyle": "Tag Color/Blue",
+         "fills": [
+          "#4285f4"
+         ]
+        },
+        "type": "ELLIPSE"
+       },
+       {
+        "bounds": {
+         "height": 20,
+         "width": 20,
+         "x": 6,
+         "y": 5.5
+        },
+        "children": [
+         {
+          "bounds": {
+           "height": 20,
+           "width": 14.96,
+           "x": 2.52,
+           "y": 0
+          },
+          "children": [
+           {
+            "bounds": {
+             "height": 20,
+             "width": 14.96,
+             "x": 2.52,
+             "y": 0
+            },
+            "children": [
+             {
+              "bounds": {
+               "height": 20,
+               "width": 14.96,
+               "x": 2.52,
+               "y": 0
+              },
+              "id": "I46408:67759;46408:67540;51171:478742;1099:3724",
+              "name": "Vector",
+              "styles": {
+               "fillStyle": "Tag Color/Blue",
+               "fills": [
+                "#4285f4"
+               ]
+              },
+              "type": "VECTOR"
+             },
+             {
+              "bounds": {
+               "height": 14.31,
+               "width": 12.54,
+               "x": 4.94,
+               "y": 0
+              },
+              "children": [
+               {
+                "bounds": {
+                 "height": 5.86,
+                 "width": 5.67,
+                 "x": 11.81,
+                 "y": 0
+                },
+                "id": "I46408:67759;46408:67540;51171:478742;1099:3726",
+                "name": "Vector",
+                "styles": {
+                 "fills": [
+                  "#4285f4"
+                 ]
+                },
+                "type": "VECTOR"
+               },
+               {
+                "bounds": {
+                 "height": 3.39,
+                 "width": 10.13,
+                 "x": 4.94,
+                 "y": 10.92
+                },
+                "id": "I46408:67759;46408:67540;51171:478742;1099:3727",
+                "name": "Vector",
+                "styles": {
+                 "fills": [
+                  "#4285f4"
+                 ]
+                },
+                "type": "VECTOR"
+               }
+              ],
+              "id": "I46408:67759;46408:67540;51171:478742;1099:3725",
+              "name": "Group",
+              "styles": {},
+              "type": "GROUP"
+             }
+            ],
+            "id": "I46408:67759;46408:67540;51171:478742;1099:3723",
+            "name": "Vrstva_x0020_1_4_",
+            "styles": {},
+            "type": "GROUP"
+           }
+          ],
+          "id": "I46408:67759;46408:67540;51171:478742;1099:3722",
+          "name": "Group",
+          "styles": {},
+          "type": "GROUP"
+         }
+        ],
+        "id": "I46408:67759;46408:67540;51171:478742",
+        "name": "doc",
+        "styles": {
+         "fills": [
+          "#4285f4"
+         ],
+         "padding": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+         }
+        },
+        "type": "INSTANCE"
+       }
+      ],
+      "id": "I46408:67759;46408:67540",
+      "name": "input field",
+      "styles": {
+       "cornerRadius": 24,
+       "padding": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "layoutAlign": "INHERIT",
+       "layoutGrow": 0,
+       "layoutPositioning": "AUTO",
+       "layoutSizingHorizontal": "FIXED",
+       "layoutSizingVertical": "FIXED"
+      },
+      "type": "INSTANCE"
+     },
+     {
+      "bounds": {
+       "height": 34,
+       "width": 291,
+       "x": 36,
+       "y": 0
+      },
+      "children": [
+       {
+        "bounds": {
+         "height": 20,
+         "width": 291,
+         "x": 0,
+         "y": 0
+        },
+        "children": [
+         {
+          "bounds": {
+           "height": 20,
+           "width": 240,
+           "x": 0,
+           "y": 0
+          },
+          "characters": "Biên bản hội nghị kỳ họp quốc hội khoá",
+          "id": "I46408:67759;46408:67543",
+          "name": "Biên bản hội nghị kỳ họp quốc hội khoá",
+          "styles": {
+           "fillStyle": "Main Color/Light/Primary",
+           "fills": [
+            "#101010"
+           ],
+           "fontFamily": "Inter",
+           "fontSize": 14,
+           "fontStyle": "Regular",
+           "fontWeight": 400,
+           "lineHeight": {
+            "unit": "PIXELS",
+            "value": 20
+           },
+           "textAlignHorizontal": "LEFT",
+           "textStyle": "Caption/Regular",
+           "layoutAlign": "INHERIT",
+           "layoutGrow": 1,
+           "layoutPositioning": "AUTO",
+           "layoutSizingHorizontal": "FILL",
+           "layoutSizingVertical": "HUG",
+           "maxWidth": 240
+          },
+          "type": "TEXT"
+         },
+         {
+          "bounds": {
+           "height": 12,
+           "width": 12,
+           "x": 244,
+           "y": 4
+          },
+          "children": [
+           {
+            "bounds": {
+             "height": 8.93,
+             "width": 8.82,
+             "x": 1.59,
+             "y": 1.57
+            },
+            "children": [
+             {
+              "bounds": {
+               "height": 9.5,
+               "width": 9.45,
+               "x": 1.27,
+               "y": 1.14
+              },
+              "id": "I46408:67759;46408:67544;26196:13191",
+              "name": "Star",
+              "styles": {
+               "cornerRadius": 0.7333333492279053,
+               "fills": [
+                "#ffffff"
+               ],
+               "strokes": [
+                "#000000"
+               ]
+              },
+              "type": "VECTOR"
+             }
+            ],
+            "id": "I46408:67759;46408:67544;26196:13190",
+            "name": "Union",
+            "styles": {
+             "fillStyle": "Tag Color/Yellow",
+             "fills": [
+              "#fbbc05"
+             ]
+            },
+            "type": "BOOLEAN_OPERATION"
+           }
+          ],
+          "id": "I46408:67759;46408:67544",
+          "name": "star",
+          "styles": {
+           "padding": {
+            "bottom": 1.3333333730697632,
+            "left": 1.3333333730697632,
+            "right": 1.3333333730697632,
+            "top": 1.3333333730697632
+           },
+           "layoutAlign": "INHERIT",
+           "layoutGrow": 0,
+           "layoutPositioning": "AUTO",
+           "layoutSizingHorizontal": "FIXED",
+           "layoutSizingVertical": "FIXED"
+          },
+          "type": "INSTANCE",
+          "visible": false
+         }
+        ],
+        "id": "I46408:67759;46408:67542",
+        "name": "title",
+        "styles": {
+         "padding": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+         },
+         "layoutMode": "HORIZONTAL",
+         "itemSpacing": 4,
+         "counterAxisSpacing": 0,
+         "layoutWrap": "NO_WRAP",
+         "primaryAxisAlignItems": "MIN",
+         "counterAxisAlignItems": "CENTER",
+         "itemReverseZIndex": false,
+         "strokesIncludedInLayout": false,
+         "layoutAlign": "STRETCH",
+         "layoutGrow": 0,
+         "layoutPositioning": "AUTO",
+         "layoutSizingHorizontal": "FILL",
+         "layoutSizingVertical": "HUG"
+        },
+        "type": "FRAME"
+       },
+       {
+        "bounds": {
+         "height": 14,
+         "width": 291,
+         "x": 0,
+         "y": 20
+        },
+        "children": [
+         {
+          "bounds": {
+           "height": 14,
+           "width": 58,
+           "x": 0,
+           "y": 0
+          },
+          "children": [
+           {
+            "bounds": {
+             "height": 14,
+             "width": 58,
+             "x": 0,
+             "y": 0
+            },
+            "characters": "Thư ký Nam",
+            "id": "I46408:67759;46408:67547",
+            "name": "Thư ký Nam",
+            "styles": {
+             "fillStyle": "Main Color/Grey",
+             "fills": [
+              "#868686"
+             ],
+             "fontFamily": "Inter",
+             "fontSize": 10,
+             "fontStyle": "Regular",
+             "fontWeight": 400,
+             "lineHeight": {
+              "unit": "PIXELS",
+              "value": 14
+             },
+             "textAlignHorizontal": "LEFT",
+             "textStyle": "Tiny/Regular",
+             "layoutAlign": "INHERIT",
+             "layoutGrow": 0,
+             "layoutPositioning": "AUTO",
+             "layoutSizingHorizontal": "HUG",
+             "layoutSizingVertical": "HUG"
+            },
+            "type": "TEXT"
+           },
+           {
+            "bounds": {
+             "height": 0,
+             "width": 58,
+             "x": 0,
+             "y": 14
+            },
+            "id": "I46408:67759;46408:67548",
+            "name": "Line 290",
+            "styles": {
+             "strokeStyle": "Main Color/Grey",
+             "strokes": [
+              "#9f9f9f"
+             ],
+             "layoutAlign": "STRETCH",
+             "layoutGrow": 0,
+             "layoutPositioning": "AUTO",
+             "layoutSizingHorizontal": "FILL",
+             "layoutSizingVertical": "FIXED"
+            },
+            "type": "LINE"
+           }
+          ],
+          "id": "I46408:67759;46408:67546",
+          "name": "name",
+          "styles": {
+           "padding": {
+            "bottom": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0
+           },
+           "layoutMode": "VERTICAL",
+           "itemSpacing": 0,
+           "counterAxisSpacing": 0,
+           "layoutWrap": "NO_WRAP",
+           "primaryAxisAlignItems": "CENTER",
+           "counterAxisAlignItems": "MIN",
+           "itemReverseZIndex": false,
+           "strokesIncludedInLayout": false,
+           "layoutAlign": "INHERIT",
+           "layoutGrow": 0,
+           "layoutPositioning": "AUTO",
+           "layoutSizingHorizontal": "HUG",
+           "layoutSizingVertical": "HUG"
+          },
+          "type": "FRAME"
+         },
+         {
+          "bounds": {
+           "height": 2,
+           "width": 2,
+           "x": 62,
+           "y": 6
+          },
+          "id": "I46408:67759;46408:67549",
+          "name": "Ellipse 42123",
+          "styles": {
+           "fillStyle": "Main Color/Grey",
+           "fills": [
+            "#868686"
+           ],
+           "layoutAlign": "INHERIT",
+           "layoutGrow": 0,
+           "layoutPositioning": "AUTO",
+           "layoutSizingHorizontal": "FIXED",
+           "layoutSizingVertical": "FIXED"
+          },
+          "type": "ELLIPSE"
+         },
+         {
+          "bounds": {
+           "height": 14,
+           "width": 223,
+           "x": 68,
+           "y": 0
+          },
+          "characters": "Đã tải lên 10:30 CN, 30 Th 8, 2025",
+          "id": "I46408:67759;46408:67550",
+          "name": "Đã tải lên 10:30 CN, 30 Th 8, 2025",
+          "styles": {
+           "fillStyle": "Main Color/Grey",
+           "fills": [
+            "#868686"
+           ],
+           "fontFamily": "Inter",
+           "fontSize": 10,
+           "fontStyle": "Regular",
+           "fontWeight": 400,
+           "lineHeight": {
+            "unit": "PIXELS",
+            "value": 14
+           },
+           "textAlignHorizontal": "LEFT",
+           "textStyle": "Tiny/Regular",
+           "layoutAlign": "INHERIT",
+           "layoutGrow": 1,
+           "layoutPositioning": "AUTO",
+           "layoutSizingHorizontal": "FILL",
+           "layoutSizingVertical": "HUG"
+          },
+          "type": "TEXT"
+         }
+        ],
+        "id": "I46408:67759;46408:67545",
+        "name": "description",
+        "styles": {
+         "padding": {
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0
+         },
+         "layoutMode": "HORIZONTAL",
+         "itemSpacing": 4,
+         "counterAxisSpacing": 0,
+         "layoutWrap": "NO_WRAP",
+         "primaryAxisAlignItems": "MIN",
+         "counterAxisAlignItems": "CENTER",
+         "itemReverseZIndex": false,
+         "strokesIncludedInLayout": false,
+         "layoutAlign": "STRETCH",
+         "layoutGrow": 0,
+         "layoutPositioning": "AUTO",
+         "layoutSizingHorizontal": "FILL",
+         "layoutSizingVertical": "HUG"
+        },
+        "type": "FRAME"
+       }
+      ],
+      "id": "I46408:67759;46408:67541",
+      "name": "title/sub",
+      "styles": {
+       "padding": {
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0
+       },
+       "layoutMode": "VERTICAL",
+       "itemSpacing": 0,
+       "counterAxisSpacing": 0,
+       "layoutWrap": "NO_WRAP",
+       "primaryAxisAlignItems": "MIN",
+       "counterAxisAlignItems": "MIN",
+       "itemReverseZIndex": false,
+       "strokesIncludedInLayout": true,
+       "layoutAlign": "INHERIT",
+       "layoutGrow": 1,
+       "layoutPositioning": "AUTO",
+       "layoutSizingHorizontal": "FILL",
+       "layoutSizingVertical": "HUG"
+      },
+      "type": "FRAME"
+     }
+    ],
+    "id": "I46408:67759;46408:67539",
+    "name": "content",
+    "styles": {
+     "padding": {
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "top": 0
+     },
+     "layoutMode": "HORIZONTAL",
+     "itemSpacing": 4,
+     "counterAxisSpacing": 0,
+     "layoutWrap": "NO_WRAP",
+     "primaryAxisAlignItems": "MIN",
+     "counterAxisAlignItems": "CENTER",
+     "itemReverseZIndex": false,
+     "strokesIncludedInLayout": true,
+     "layoutAlign": "STRETCH",
+     "layoutGrow": 1,
+     "layoutPositioning": "AUTO",
+     "layoutSizingHorizontal": "FILL",
+     "layoutSizingVertical": "FILL"
+    },
+    "type": "FRAME"
+   },
+   {
+    "bounds": {
+     "height": 20,
+     "width": 20,
+     "x": 315,
+     "y": 15
+    },
+    "children": [
+     {
+      "bounds": {
+       "height": 16.32,
+       "width": 4.4,
+       "x": 7.8,
+       "y": 1.84
+      },
+      "children": [
+       {
+        "bounds": {
+         "height": 3.4,
+         "width": 3.4,
+         "x": 8.3,
+         "y": 2.34
+        },
+        "id": "I46408:67759;46408:67551;25402:28722",
+        "name": "Path",
+        "styles": {
+         "strokes": [
+          "#000000"
+         ]
+        },
+        "type": "VECTOR"
+       },
+       {
+        "bounds": {
+         "height": 3.4,
+         "width": 3.4,
+         "x": 8.3,
+         "y": 8.3
+        },
+        "id": "I46408:67759;46408:67551;25402:28723",
+        "name": "Path",
+        "styles": {
+         "strokes": [
+          "#000000"
+         ]
+        },
+        "type": "VECTOR"
+       },
+       {
+        "bounds": {
+         "height": 3.4,
+         "width": 3.4,
+         "x": 8.3,
+         "y": 14.26
+        },
+        "id": "I46408:67759;46408:67551;25402:28724",
+        "name": "Path",
+        "styles": {
+         "strokes": [
+          "#000000"
+         ]
+        },
+        "type": "VECTOR"
+       }
+      ],
+      "id": "I46408:67759;46408:67551;25402:28721",
+      "name": "Icon",
+      "styles": {
+       "fillStyle": "Main Color/Light/Primary",
+       "fills": [
+        "#101010"
+       ]
+      },
+      "type": "BOOLEAN_OPERATION"
+     }
+    ],
+    "id": "I46408:67759;46408:67551",
+    "name": "Icon",
+    "styles": {
+     "padding": {
+      "bottom": 2,
+      "left": 9,
+      "right": 9,
+      "top": 2
+     },
+     "layoutAlign": "INHERIT",
+     "layoutGrow": 0,
+     "layoutPositioning": "AUTO",
+     "layoutSizingHorizontal": "FIXED",
+     "layoutSizingVertical": "FIXED"
+    },
+    "type": "INSTANCE",
+    "visible": false
+   },
+   {
+    "bounds": {
+     "height": 4,
+     "width": 4,
+     "x": 323,
+     "y": 8
+    },
+    "id": "I46408:67759;46408:67552",
+    "name": "noti",
+    "styles": {
+     "fillStyle": "Main Color/Blue",
+     "fills": [
+      "#3069fe"
+     ],
+     "layoutAlign": "INHERIT",
+     "layoutGrow": 0,
+     "layoutPositioning": "ABSOLUTE",
+     "layoutSizingHorizontal": "FIXED",
+     "layoutSizingVertical": "FIXED"
+    },
+    "type": "ELLIPSE"
+   }
+  ],
+  "id": "I46408:67759;46408:67537",
+  "name": "item_note",
+  "styles": {
+   "cornerRadius": 16,
+   "fillStyle": "Main Color/Light/Natural",
+   "fills": [
+    "#f6f6f6"
+   ],
+   "padding": {
+    "bottom": 8,
+    "left": 8,
+    "right": 8,
+    "top": 8
+   },
+   "layoutMode": "HORIZONTAL",
+   "itemSpacing": 8,
+   "counterAxisSpacing": 0,
+   "layoutWrap": "NO_WRAP",
+   "primaryAxisAlignItems": "MIN",
+   "counterAxisAlignItems": "CENTER",
+   "itemReverseZIndex": false,
+   "strokesIncludedInLayout": false,
+   "layoutAlign": "INHERIT",
+   "layoutGrow": 1,
+   "layoutPositioning": "AUTO",
+   "layoutSizingHorizontal": "FILL",
+   "layoutSizingVertical": "HUG"
+  },
+  "type": "FRAME"
+ }
+]
